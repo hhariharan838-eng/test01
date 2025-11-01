@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fetch, Promise, Async/Await Simple Example</title>
+</head>
+<body style="font-family: Arial; text-align:center; margin-top:50px;">
+
+  <h2>Fetch & Async/Await Example</h2>
+  <button onclick="getData()">Get User Data</button>
+  <div id="output" style="margin-top:20px;"></div>
+
+  <script>
+    // 1️⃣ Simple Promise example
+    let myPromise = new Promise((resolve, reject) => {
+      let success = true;
+      if (success) {
+        resolve("Promise Resolved Successfully!");
+      } else {
+        reject("Promise Rejected!");
+      }
+    });
+
+    myPromise
+      .then(msg => console.log(msg))
+      .catch(err => console.log(err));
+
+    // 2️⃣ Fetch + Async/Await example
+    async function getData() {
+      document.getElementById("output").innerHTML = "Loading...";
+      try {
+        let response = await fetch("https://jsonplaceholder.typicode.com/users/1");
+        let data = await response.json();
+        document.getElementById("output").innerHTML = `
+          <h3>${data.name}</h3>
+          <p>Email: ${data.email}</p>
+          <p>City: ${data.address.city}</p>
+        `;
+      } catch (error) {
+        document.getElementById("output").innerHTML = "Error fetching data!";
+      }
+    }
+  </script>
+</body>
+</html>
